@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Bank {{ bank.id }} - Bank Manager{% endblock %}
+
+{% block content %}
+  <a href="{{ url_for('list_banks') }}">&larr; Back to list</a>
+  <h2>Bank Details</h2>
+  <p><strong>ID:</strong> {{ bank.id }}</p>
+  <p><strong>Name:</strong> {{ bank.name }}</p>
+  <p><strong>Location:</strong> {{ bank.location }}</p>
+
+  <p>
+    <a href="{{ url_for('update_bank', bank_id=bank.id) }}" class="btn btn-secondary">Edit</a>
+    <form class="inline" method="post" action="{{ url_for('delete_bank', bank_id=bank.id) }}" onsubmit="return confirm('Delete this bank?');">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </p>
+{% endblock %}
+

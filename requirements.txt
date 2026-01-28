@@ -1,0 +1,11 @@
+flask==3.0.3
+sqlalchemy==2.0.29
+pyodbc==5.1.0
+python-dotenv==1.0.1
+requests==2.32.3
+pytest==8.3.3
+pandas==2.2.3
+scikit-learn==1.5.2
+joblib==1.4.2
+kagglehub==0.4.1
+

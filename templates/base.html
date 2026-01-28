@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{% block title %}Bank Manager{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        background: #f5f7fb;
+        color: #222;
+      }
+      header {
+        background: linear-gradient(120deg, #1d4ed8, #3b82f6);
+        color: white;
+        padding: 1rem 2rem;
+        box-shadow: 0 2px 4px rgba(15, 23, 42, 0.2);
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.4rem;
+      }
+      main {
+        max-width: 900px;
+        margin: 1.5rem auto;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 0.75rem;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      }
+      a {
+        color: #2563eb;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        border: none;
+        cursor: pointer;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+      }
+      .btn-secondary {
+        background: #6b7280;
+      }
+      .btn-danger {
+        background: #dc2626;
+      }
+      .btn + .btn {
+        margin-left: 0.25rem;
+      }
+      .flash {
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+      }
+      .flash-success {
+        background: #ecfdf5;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+      }
+      .flash-error {
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 0.5rem;
+      }
+      th, td {
+        text-align: left;
+        padding: 0.5rem 0.4rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      th {
+        background: #f9fafb;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #6b7280;
+      }
+      form.inline {
+        display: inline;
+      }
+      label {
+        display: block;
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+        font-weight: 500;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 0.45rem 0.5rem;
+        border-radius: 0.5rem;
+        border: 1px solid #d1d5db;
+        margin-bottom: 0.75rem;
+        font-size: 0.95rem;
+      }
+      input[type="text"]:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 1px #2563eb33;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Bank Manager CRUD App</h1>
+    </header>
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
+

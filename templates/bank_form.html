@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% if bank %}
+  {% set page_title = "Edit Bank #" ~ bank.id %}
+{% else %}
+  {% set page_title = "Create New Bank" %}
+{% endif %}
+
+{% block title %}{{ page_title }} - Bank Manager{% endblock %}
+
+{% block content %}
+  <a href="{{ url_for('list_banks') }}">&larr; Back to list</a>
+  <h2>{{ page_title }}</h2>
+
+  <form method="post">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" value="{{ bank.name if bank else '' }}" required>
+
+    <label for="location">Location</label>
+    <input id="location" name="location" type="text" value="{{ bank.location if bank else '' }}" required>
+
+    <button type="submit" class="btn">
+      {% if bank %}Save Changes{% else %}Create Bank{% endif %}
+    </button>
+  </form>
+{% endblock %}
+

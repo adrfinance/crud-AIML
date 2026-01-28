@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Banks - Bank Manager{% endblock %}
+
+{% block content %}
+  <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+    <h2 style="margin:0;">Banks</h2>
+    <a href="{{ url_for('create_bank') }}" class="btn">+ New Bank</a>
+  </div>
+
+  {% if banks %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Location</th>
+          <th style="width: 170px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for bank in banks %}
+          <tr>
+            <td>{{ bank.id }}</td>
+            <td><a href="{{ url_for('bank_detail', bank_id=bank.id) }}">{{ bank.name }}</a></td>
+            <td>{{ bank.location }}</td>
+            <td>
+              <a href="{{ url_for('bank_detail', bank_id=bank.id) }}" class="btn btn-secondary">View</a>
+              <a href="{{ url_for('update_bank', bank_id=bank.id) }}" class="btn btn-secondary">Edit</a>
+              <form class="inline" method="post" action="{{ url_for('delete_bank', bank_id=bank.id) }}" onsubmit="return confirm('Delete this bank?');">
+                <button type="submit" class="btn btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No banks found. Click “New Bank” to create one.</p>
+  {% endif %}
+{% endblock %}
+
