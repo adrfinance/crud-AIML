@@ -1,4 +1,4 @@
-## Validata Coding Task – Full Solution (Python, Flask, SQL Server, ML)
+## Coding Task – Full Solution (Python, Flask, SQL Server, ML)
 
 This project contains a complete solution for the coding task:
 
