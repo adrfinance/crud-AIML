@@ -1,6 +1,6 @@
 ## Validata Coding Task – Full Solution (Python, Flask, SQL Server, ML)
 
-This project contains a complete solution for the Validata coding task:
+This project contains a complete solution for the coding task:
 
 - **Part 1** – Flask CRUD application for managing banks (designed to work with **Microsoft SQL Server** via SQLAlchemy; tests/demo use SQLite for simplicity).
 - **Part 2** – Machine Learning models (**KNN** and **Decision Tree**) to predict loan approval.
