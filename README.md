@@ -50,18 +50,18 @@ For production, you should use **Microsoft SQL Server**; for tests and local dem
 ### 3.1. SQL Server connection (for reviewers)
 
 1. Ensure you have a SQL Server instance and an ODBC driver installed (e.g. *ODBC Driver 17 for SQL Server*).
-2. Create a database, e.g. `ValidataBanks`.
+2. Create a database, e.g. `Banks`.
 3. Use a connection string like:
 
 ```text
-DATABASE_URL=mssql+pyodbc://USERNAME:PASSWORD@SERVER_NAME/ValidataBanks?driver=ODBC+Driver+17+for+SQL+Server
+DATABASE_URL=mssql+pyodbc://USERNAME:PASSWORD@SERVER_NAME/Banks?driver=ODBC+Driver+17+for+SQL+Server
 ```
 
 Set this as an environment variable before running the app:
 
 ```bash
-set DATABASE_URL=mssql+pyodbc://USERNAME:PASSWORD@SERVER_NAME/ValidataBanks?driver=ODBC+Driver+17+for+SQL+Server  # Windows
-export DATABASE_URL="mssql+pyodbc://USERNAME:PASSWORD@SERVER_NAME/ValidataBanks?driver=ODBC+Driver+17+for+SQL+Server"  # Linux/Mac
+set DATABASE_URL=mssql+pyodbc://USERNAME:PASSWORD@SERVER_NAME/Banks?driver=ODBC+Driver+17+for+SQL+Server  # Windows
+export DATABASE_URL="mssql+pyodbc://USERNAME:PASSWORD@SERVER_NAME/Banks?driver=ODBC+Driver+17+for+SQL+Server"  # Linux/Mac
 ```
 
 On startup, `app.py` will automatically create the required table:
